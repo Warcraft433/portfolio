@@ -72,7 +72,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
                   <img
                     src={project.imageUrl}
                     alt={project.title}
-                    className="w-full max-h-[360px] object-cover"
+                    className="w-full aspect-video max-h-[360px] object-contain"
                   />
                   <div className="absolute bottom-3 left-3 px-3 py-1 rounded-md bg-[#08080b]/85 backdrop-blur-md border border-[#00e5ff]/35 text-[10px] font-mono text-[#00e5ff] flex items-center gap-1.5 shadow-sm">
                     <Sparkles size={12} className="text-[#00e5ff]" />
