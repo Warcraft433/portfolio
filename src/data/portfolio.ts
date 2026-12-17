@@ -136,8 +136,8 @@ export const portfolioData: PortfolioData = {
       description: "AI-assisted 3D printing platform combining computer vision, 3D scanning, printer control, and real-time monitoring. Uses YOLOv8 and OpenCV for print-defect detection and Raspberry Pi with OctoPrint for wireless printer management.",
       technologies: ["Python", "YOLOv8", "OpenCV", "React", "Raspberry Pi", "OctoPrint"],
       achievement: "Successfully deploying real-time computer vision inference onto edge hardware using Raspberry Pi and automating print-failure detection to reduce material waste.",
-      githubUrl: "https://github.com/warcraft433/printguard-ai",
-      liveUrl: "",
+      githubUrl: "https://github.com/Warcraft433/AI_3D_Printer",
+      liveUrl: "https://warcraft433.github.io/AI_3D_Printer/",
       imageUrl: "/projects/printguard.png",
       screenshots: [
         "/projects/printguard.png"
@@ -173,8 +173,8 @@ export const portfolioData: PortfolioData = {
       description: "Java-based enterprise workflow and employee management application focused on CRUD operations, object-oriented design, database integration, and backend development.",
       technologies: ["Java", "Core Java", "OOP", "MySQL"],
       achievement: "Designing an object-oriented schema and reliable database integration supporting structured CRUD operations and employee lifecycle management.",
-      githubUrl: "https://github.com/warcraft433/worksphere-erp",
-      liveUrl: "",
+      githubUrl: "https://github.com/Warcraft433/WorkSphere",
+      liveUrl: "https://worksphere-adarsh.vercel.app/login.html",
       imageUrl: "/projects/worksphere.jpg",
       screenshots: [
         "/projects/worksphere.jpg"
@@ -200,8 +200,8 @@ export const portfolioData: PortfolioData = {
       description: "Low-cost automated 3D scanning system using an infrared distance sensor and two-axis stepper motor control. Captures surface measurements and stores point-cloud data in .xyz format for further 3D model processing.",
       technologies: ["Arduino UNO", "Sharp GP2Y0A21YK0F IR Sensor", "Arduino CNC Shield", "A4988 Motor Drivers", "NEMA 17 Stepper Motors", "SD Card Module"],
       achievement: "Bridging embedded microcontroller hardware with precision stepper motor motion to capture and export point-cloud data (.xyz).",
-      githubUrl: "https://github.com/warcraft433/ir-3d-scanner",
-      liveUrl: "",
+      githubUrl: "https://github.com/Warcraft433/portfolio/blob/main/public/scanner-demo.html",
+      liveUrl: "/scanner-demo.html",
       imageUrl: "/projects/scanner.jpg",
       screenshots: [
         "/projects/scanner.jpg"

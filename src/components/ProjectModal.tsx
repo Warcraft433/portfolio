@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Cpu, ShieldAlert, Award, Lightbulb, Workflow, Sparkles } from 'lucide-react';
+import { X, Cpu, ShieldAlert, Award, Lightbulb, Workflow, Sparkles, ExternalLink } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import type { Project } from '../data/portfolio';
 
@@ -98,19 +98,35 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
                   ))}
                 </div>
 
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-2 sm:gap-3">
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold font-mono rounded-lg bg-[#f0f2f5] border border-[#dbe0eb] text-[#12141c] hover:bg-white hover:border-[#ff1744]/50 dark:bg-[#08080b] dark:border-[#252733] dark:hover:border-[#00e5ff]/50 dark:hover:text-[#00e5ff] dark:text-[#f4f5f8] transition-all shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold font-mono rounded-lg bg-[#f0f2f5] border border-[#dbe0eb] text-[#12141c] hover:bg-white hover:border-[#ff1744]/50 dark:bg-[#08080b] dark:border-[#252733] dark:hover:border-[#00e5ff]/50 dark:hover:text-[#00e5ff] dark:text-[#f4f5f8] transition-all shadow-sm"
                     >
                       <GithubIcon size={16} />
-                      Code Repository
+                      {project.id === 'ir-3d-scanner' ? 'Demo Source' : (
+                        <><span className="sm:hidden">GitHub</span><span className="hidden sm:inline">Code Repository</span></>
+                      )}
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold font-mono rounded-lg bg-[#ff1744] hover:bg-[#e50935] text-white transition-colors shadow-sm"
+                    >
+                      <ExternalLink size={16} />
+                      Live Demo
                     </a>
                   )}
                 </div>
+                {project.id === 'ir-3d-scanner' && (
+                  <p className="mt-2 text-xs">Interactive simulation using sample data.</p>
+                )}
               </div>
 
               {/* Achievement Callout */}

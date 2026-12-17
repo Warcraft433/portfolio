@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR 3D Scanner · Interactive simulation</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#08080b;color:#f4f5f8;font:16px/1.55 system-ui,sans-serif}
+  main {width:min(92%,800px);margin:5vh auto}
+  a,output {color:#00e5ff;font:14px monospace}
+  h1 {font-size:clamp(28px,6vw,44px);letter-spacing:-.04em;margin:24px 0 0}
+  p {color:#b9bdd0;margin:8px 0 20px}
+  section {background:#12131a;border:1px solid #252733;border-radius:16px;overflow:hidden}
+  canvas {display:block;width:100%;background:radial-gradient(ellipse,#16202b,#08080b)}
+  footer,header {display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px}
+  header {justify-content:space-between;font:13px monospace;color:#c8ccd8}
+  button {cursor:pointer;color:white;background:#252733;border:none;border-radius:8px;padding:12px 16px;font-weight:600}
+  button:first-child {background:#e50935;min-width:94px}
+  button:hover {filter:brightness(1.2)}
+  button:disabled {opacity:.5;cursor:default}
+  input {width:100%;accent-color:#ff1744;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <a href="/#projects">← Portfolio</a>
+  <h1>IR 3D Scanner</h1>
+  <p>Simulation with a sample vase. Each turn adds a ring of distance readings to the point cloud. Drag the slider to inspect any stage of the scan.</p>
+  <section>
+    <header>SIMULATED SCAN <output id="status"></output></header>
+    <canvas width="1440" height="900" aria-label="Simulated point cloud of a vase scanned from bottom to top"></canvas>
+    <footer>
+      <input aria-label="Scan progress" type="range" min="0" max="6400" value="1600">
+      <button id="play">Pause</button>
+      <button id="reset">Restart</button>
+      <button id="save">Export .xyz</button>
+    </footer>
+  </section>
+</main>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const progress = document.querySelector('input');
+const play = document.querySelector('#play');
+const save = document.querySelector('#save');
+const points = Array.from({length: 6400}, (_, i) => {
+  const t = Math.floor(i / 100) / 63;
+  const angle = i % 100 * Math.PI / 50;
+  const radius = 29 + 23 * Math.sin(2 * Math.PI * t - .28) * Math.sin(Math.PI * t) + 10 * t;
+  return [radius * Math.cos(angle), radius * Math.sin(angle), t * 142];
+});
+function draw() {
+  const count = progress.valueAsNumber;
+  document.querySelector('#status').value = count + ' / ' + points.length + ' points';
+  save.disabled = !count;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#33404d';
+  ctx.lineWidth = 2;
+  for (let r = 100; r <= 500; r += 100) {
+    ctx.beginPath();
+    ctx.ellipse(720, 740, r, r * .24, 0, 0, 2 * Math.PI);
+    ctx.stroke();
+  }
+  for (let i = 0; i < count; i++) {
+    const [x,y,z] = points[i];
+    const u = 720 + x * 5.7;
+    const v = 740 - z * 4.2 + y * 1.35;
+    ctx.fillStyle = i >= count - 100 ? '#ff1744' : y < 0 ? '#167e9b' : '#53eaff';
+    ctx.fillRect(u - 3, v - 3, 6, 6);
+    if (i === count - 1 && count < points.length) {
+      ctx.strokeStyle = '#ff1744';
+      ctx.beginPath();
+      ctx.moveTo(1280, v);
+      ctx.lineTo(u,v);
+      ctx.stroke();
+    }
+  }
+}
+let timer;
+function run(active) {
+  clearInterval(timer);
+  timer = undefined;
+  if (active) {
+    if (progress.valueAsNumber === points.length) progress.value = 0;
+    timer = setInterval(() => {
+      progress.valueAsNumber += 20;
+      draw();
+      if (progress.valueAsNumber === points.length) run(false);
+    }, 40);
+  }
+  play.textContent = active ? 'Pause' : progress.valueAsNumber === points.length ? 'Replay' : 'Play';
+  draw();
+}
+play.onclick = () => run(!timer);
+document.querySelector('#reset').onclick = () => { progress.value = 0; run(true); };
+progress.oninput = () => run(false);
+save.onclick = () => {
+  const xyz = points.slice(0, progress.valueAsNumber).map(p => p.map(n => n.toFixed(3)).join(' ')).join('\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([xyz], {type:'text/plain'}));
+  link.download = 'simulated-vase.xyz';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body>
+</html>
