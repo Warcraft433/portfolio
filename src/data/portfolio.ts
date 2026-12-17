@@ -24,7 +24,7 @@ export interface Project {
   githubUrl: string;
   liveUrl?: string;
   imageUrl?: string;
-  imageAlt: string;
+  screenshots?: string[];
   detailedDescription?: string;
   problem: string;
   solution: string;
@@ -129,15 +129,17 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: "printguard-ai",
-      title: "PrintGuard AI",
+      title: "AI-Enhanced 3D Printer / PrintGuard AI",
       subtitle: "AI-Assisted 3D Printing Platform with Defect Detection & OctoPrint Wireless Control",
-      description: "Spot defects during a 3D print and control the printer remotely through OctoPrint.",
+      description: "AI-assisted 3D printing platform combining computer vision, 3D scanning, printer control, and real-time monitoring. Uses YOLOv8 and OpenCV for print-defect detection and Raspberry Pi with OctoPrint for wireless printer management.",
       technologies: ["Python", "YOLOv8", "OpenCV", "React", "Raspberry Pi", "OctoPrint"],
       achievement: "Successfully deploying real-time computer vision inference onto edge hardware using Raspberry Pi and automating print-failure detection to reduce material waste.",
-      githubUrl: "https://github.com/Warcraft433/AI_3D_Printer",
+      githubUrl: "https://github.com/warcraft433/printguard-ai",
       liveUrl: "",
-      imageUrl: "/projects/printguard.png",
-      imageAlt: "PrintGuard printer dashboard and monitoring status",
+      imageUrl: "/projects/printguard-ai.svg",
+      screenshots: [
+        "/projects/printguard-ai.svg"
+      ],
       problem: "3D printing is a time-consuming process prone to sudden failure (e.g., spaghetti effect, detaching from build plate), leading to significant material waste and potential damage to equipment if left unmonitored.",
       solution: "Implemented an autonomous camera-monitoring system that runs real-time YOLOv8 object detection on a Raspberry Pi. It continuously infers the state of the print and triggers immediate pause signals via OctoPrint's REST API if failure anomalies are detected.",
       architectureNodes: [
@@ -164,17 +166,19 @@ export const portfolioData: PortfolioData = {
       id: "worksphere-erp",
       title: "WorkSphere ERP",
       subtitle: "Enterprise Workflow & Employee Management Application",
-      description: "Manage employee records, attendance, leave requests and payroll in one dashboard.",
-      technologies: ["Java 21", "Spring Boot", "PostgreSQL"],
-      achievement: "The system checks for overlapping leave and duplicate shifts before saving records.",
-      githubUrl: "https://github.com/Warcraft433/WorkSphere",
+      description: "Java-based enterprise workflow and employee management application focused on CRUD operations, object-oriented design, database integration, and backend development.",
+      technologies: ["Java", "Core Java", "OOP", "MySQL"],
+      achievement: "Designing an object-oriented schema and reliable database integration supporting structured CRUD operations and employee lifecycle management.",
+      githubUrl: "https://github.com/warcraft433/worksphere-erp",
       liveUrl: "",
-      imageUrl: "/projects/worksphere.jpg",
-      imageAlt: "WorkSphere dashboard with sample employee records",
+      imageUrl: "/projects/worksphere-erp.svg",
+      screenshots: [
+        "/projects/worksphere-erp.svg"
+      ],
       problem: "Organizations require structured, reliable software to manage employee records, department allocations, and operational CRUD workflows efficiently with database integrity.",
-      solution: "Developed a robust Java enterprise management application implementing core OOP principles, Spring Data JPA and PostgreSQL, and efficient modular architecture for corporate workflow operations.",
+      solution: "Developed a robust Java enterprise management application implementing core OOP principles, JDBC/MySQL database persistence, and efficient modular architecture for corporate workflow operations.",
       challenges: [
-        "Structuring relational database schemas in PostgreSQL to maintain referential integrity across employee and departmental records.",
+        "Structuring relational database schemas in MySQL to maintain referential integrity across employee and departmental records.",
         "Designing clean OOP abstractions and separating business logic from database access layers."
       ],
       learnings: [
@@ -184,30 +188,18 @@ export const portfolioData: PortfolioData = {
       isFeatured: true
     },
     {
-      id: "jobfit",
-      title: "JobFit Resume",
-      description: "Compare your résumé with a job description and tailor it to the role.",
-      technologies: ["Java", "React", "TypeScript"],
-      githubUrl: "https://github.com/Warcraft433/JobFit-Resume",
-      imageUrl: "/projects/jobfit.png",
-      imageAlt: "JobFit résumé and job description analysis",
-      achievement: "Applicants can compare job requirements with their experience in one view.",
-      problem: "It takes time to identify which parts of a résumé are relevant to a particular opening.",
-      solution: "Show the job analysis alongside the applicant’s experience to guide revisions.",
-      challenges: ["Making a long job description easy to compare with a résumé."],
-      learnings: ["Grouping feedback by requirement makes it easier to decide what to edit."],
-    },
-    {
       id: "ir-3d-scanner",
-      title: "Infrared 3D Scanner",
+      title: "IR-Based 3D Scanner System",
       subtitle: "Low-Cost Automated 3D Scanning System with Point-Cloud Data Processing",
-      description: "Turn infrared distance measurements into a 3D point cloud using a rotating platform.",
-      technologies: ["Arduino UNO", "Sharp IR sensor", "CNC shield", "A4988 Motor Drivers", "NEMA 17 Stepper Motors", "SD Card Module"],
+      description: "Low-cost automated 3D scanning system using an infrared distance sensor and two-axis stepper motor control. Captures surface measurements and stores point-cloud data in .xyz format for further 3D model processing.",
+      technologies: ["Arduino UNO", "Sharp GP2Y0A21YK0F IR Sensor", "Arduino CNC Shield", "A4988 Motor Drivers", "NEMA 17 Stepper Motors", "SD Card Module"],
       achievement: "Bridging embedded microcontroller hardware with precision stepper motor motion to capture and export point-cloud data (.xyz).",
-      githubUrl: "",
+      githubUrl: "https://github.com/warcraft433/ir-3d-scanner",
       liveUrl: "",
-      imageUrl: "/projects/scanner.jpg",
-      imageAlt: "Infrared scanner prototype with Arduino and rotating platform",
+      imageUrl: "/projects/ir-3d-scanner.svg",
+      screenshots: [
+        "/projects/ir-3d-scanner.svg"
+      ],
       problem: "Commercial 3D laser scanners are cost-prohibitive for hobbyists and educational spatial measurement applications.",
       solution: "Engineered an automated scanning platform utilizing an Arduino UNO, Sharp IR distance sensor, CNC Shield with A4988 motor drivers, and NEMA 17 stepper motors to systematically measure surface coordinates and log point-cloud files onto an SD card.",
       challenges: [
@@ -328,3 +320,4 @@ export const portfolioData: PortfolioData = {
     { name: "Computer Vision & YOLOv8 Inference", status: "mastered", progress: 85 }
   ]
 };
+

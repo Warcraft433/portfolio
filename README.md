@@ -13,14 +13,14 @@
   <a href="https://www.linkedin.com/in/adarsh-ece">LinkedIn</a>
 </p>
 
-[![Desktop preview of Adarsh’s portfolio with an orange eclipse over a mountain lookout](docs/portfolio-desktop.jpg)](https://adarsh-dev-io.vercel.app/)
+[![Desktop preview of Adarsh’s portfolio with a portrait and interactive architecture diagram](docs/portfolio-desktop.jpg)](https://adarsh-dev-io.vercel.app/)
 
 <details>
 <summary>See the mobile layout</summary>
 
 <p align="center">
   <a href="https://adarsh-dev-io.vercel.app/">
-    <img src="docs/portfolio-mobile.jpg" alt="Mobile portfolio with an eclipse, project and résumé buttons" width="320">
+    <img src="docs/portfolio-mobile.jpg" alt="Mobile homepage with navigation, project and résumé buttons, and profile photo" width="320">
   </a>
 </p>
 </details>
@@ -33,7 +33,6 @@ My electronics background led me to build tools that connect hardware and softwa
 | --- | --- |
 | [WorkSphere](https://github.com/Warcraft433/WorkSphere) | Managing employee records and role-based access with Java, Spring Boot and PostgreSQL. |
 | [PrintGuard AI](https://github.com/Warcraft433/AI_3D_Printer) | Detecting print defects with YOLOv8 and OpenCV, with wireless printer control through OctoPrint. |
-| [JobFit Resume](https://github.com/Warcraft433/JobFit-Resume) | Comparing a résumé with a job description to identify relevant experience. |
 | Infrared 3D scanner | Turning distance readings into a 3D point cloud. |
 
 ## Inside the site
