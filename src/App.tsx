@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { BackgroundParticles } from './components/BackgroundParticles';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
@@ -23,14 +22,6 @@ function App() {
 
   // Proactive SEO metadata and theme setting
   useEffect(() => {
-    // Initial theme validation
-    const theme = localStorage.getItem('theme');
-    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-
     document.title = "ADARSH A — Java Backend Developer | Full Stack Java Engineer";
     
     // Set or update Meta description
@@ -65,9 +56,8 @@ function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f0f2f5] text-[#12141c] dark:bg-[#08080b] dark:text-[#f4f5f8] selection:bg-[#ff1744]/30 selection:text-[#12141c] dark:selection:bg-[#00e5ff]/30 dark:selection:text-white overflow-x-hidden font-sans transition-colors duration-300">
-      {/* Background Interactive Particles Canvas */}
-      <BackgroundParticles />
+    <div className="relative min-h-screen bg-[#fcf7f1] text-[#231a14] dark:bg-[#0d1117] dark:text-[#fffaf5] selection:bg-[#ff963e]/30 selection:text-[#231a14] dark:selection:bg-[#ffc16b]/30 dark:selection:text-white overflow-x-hidden font-sans transition-colors duration-300">
+
 
       {/* Floating Active-Sticky Navbar */}
       <Navbar onOpenResume={handleOpenResume} />
