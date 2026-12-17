@@ -312,7 +312,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         )}
 
         {/* Secondary Projects Grid with Project Image Mockups */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:w-[calc(50%_-_0.875rem)] md:[&>*:last-child:nth-child(odd)]:justify-self-center">
           {otherProjects.map((p, idx) => (
             <motion.div
               key={p.id}
@@ -331,19 +331,20 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                     <img
                       src={p.imageUrl}
                       alt={p.title}
+                      style={p.id === 'jobfit-resume' ? { objectPosition: 'top' } : undefined}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       loading="lazy"
                     />
                     <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-[#08080b]/85 backdrop-blur-md border border-[#ff1744]/30 text-[9px] font-mono text-[#f4f5f8] flex items-center gap-1.5 shadow-sm">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#ff1744]" />
-                      <span>{p.id === 'worksphere-erp' ? 'DASHBOARD ARCHITECTURE' : 'POINT-CLOUD TELEMETRY'}</span>
+                      <span>{p.previewLabel}</span>
                     </div>
                   </div>
                 )}
 
                 <div className="flex justify-between items-start pt-1">
                   <span className="px-2 py-0.5 rounded bg-[#f0f2f5] border border-[#dbe0eb] dark:bg-[#08080b] dark:border-[#252733] text-[9px] font-mono text-[#4c536a] dark:text-[#00e5ff] font-bold">
-                    {p.id === 'worksphere-erp' ? 'JAVA BACKEND & SQL' : 'EMBEDDED HARDWARE'}
+                    {p.category}
                   </span>
                   <ArrowUpRight size={16} className="text-[#71758c] group-hover:text-[#ff1744] transition-colors" />
                 </div>

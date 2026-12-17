@@ -24,6 +24,8 @@ export interface Project {
   githubUrl: string;
   liveUrl?: string;
   imageUrl?: string;
+  previewLabel?: string;
+  category?: string;
   screenshots?: string[];
   detailedDescription?: string;
   problem: string;
@@ -164,6 +166,8 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "worksphere-erp",
+      previewLabel: "DASHBOARD ARCHITECTURE",
+      category: "JAVA BACKEND & SQL",
       title: "WorkSphere ERP",
       subtitle: "Enterprise Workflow & Employee Management Application",
       description: "Java-based enterprise workflow and employee management application focused on CRUD operations, object-oriented design, database integration, and backend development.",
@@ -189,6 +193,8 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "ir-3d-scanner",
+      previewLabel: "POINT-CLOUD TELEMETRY",
+      category: "EMBEDDED HARDWARE",
       title: "IR-Based 3D Scanner System",
       subtitle: "Low-Cost Automated 3D Scanning System with Point-Cloud Data Processing",
       description: "Low-cost automated 3D scanning system using an infrared distance sensor and two-axis stepper motor control. Captures surface measurements and stores point-cloud data in .xyz format for further 3D model processing.",
@@ -209,6 +215,31 @@ export const portfolioData: PortfolioData = {
       learnings: [
         "Implemented sensor calibration curves and noise filtering algorithms in Arduino C/C++.",
         "Gained hands-on proficiency with motor driver timing, CNC shields, and SD card file writing."
+      ],
+      isFeatured: false
+    },
+    {
+      id: "jobfit-resume",
+      title: "JobFit Resume",
+      previewLabel: "JOB ANALYSIS",
+      category: "JAVA FULL STACK",
+      subtitle: "Résumé Builder & Job Description Analyzer",
+      description: "Compare a job posting with your skills, projects and experience. Review matches and gaps, then export a tailored résumé as a PDF or DOCX.",
+      technologies: ["Java 21", "Spring Boot", "React", "TypeScript", "PostgreSQL"],
+      githubUrl: "https://github.com/Warcraft433/JobFit-Resume",
+      liveUrl: "https://jobfit-warcraft433.onrender.com/",
+      imageUrl: "/projects/jobfit.png",
+      screenshots: ["/projects/jobfit.png"],
+      achievement: "Each match links back to the profile entry that supports it, so applicants can verify the evidence before editing their résumé.",
+      problem: "Applicants often have to search through past work to find examples that address a specific job requirement.",
+      solution: "A Spring Boot API compares job requirements against a saved career profile. The React interface separates matches, gaps and requirements the rules cannot evaluate.",
+      challenges: [
+        "Distinguishing a missing skill from a requirement the matcher cannot assess.",
+        "Keeping each applicant’s saved profiles and applications private."
+      ],
+      learnings: [
+        "Leaving postings unscored when no criteria are recognized avoids misleading fit scores.",
+        "Scoping database queries to the signed-in user keeps application records separate."
       ],
       isFeatured: false
     }
