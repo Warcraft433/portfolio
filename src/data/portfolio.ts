@@ -170,8 +170,8 @@ export const portfolioData: PortfolioData = {
       category: "JAVA BACKEND & SQL",
       title: "WorkSphere ERP",
       subtitle: "Enterprise Workflow & Employee Management Application",
-      description: "Java-based enterprise workflow and employee management application focused on CRUD operations, object-oriented design, database integration, and backend development.",
-      technologies: ["Java", "Core Java", "OOP", "MySQL"],
+      description: "Employee management system with REST APIs for employee records, departments, attendance, leave, and payroll.",
+      technologies: ["Java 21", "Spring Boot 4", "Spring Data JPA", "PostgreSQL", "H2"],
       achievement: "Designing an object-oriented schema and reliable database integration supporting structured CRUD operations and employee lifecycle management.",
       githubUrl: "https://github.com/Warcraft433/WorkSphere",
       liveUrl: "https://worksphere-adarsh.vercel.app/login.html",
@@ -180,13 +180,13 @@ export const portfolioData: PortfolioData = {
         "/projects/worksphere.jpg"
       ],
       problem: "Organizations require structured, reliable software to manage employee records, department allocations, and operational CRUD workflows efficiently with database integrity.",
-      solution: "Developed a robust Java enterprise management application implementing core OOP principles, JDBC/MySQL database persistence, and efficient modular architecture for corporate workflow operations.",
+      solution: "Built the backend with Java 21, Spring Boot 4, and Spring Data JPA, using PostgreSQL for persistence and H2 for local demos.",
       challenges: [
-        "Structuring relational database schemas in MySQL to maintain referential integrity across employee and departmental records.",
+        "Structuring relational data in PostgreSQL to keep employee and departmental records consistent.",
         "Designing clean OOP abstractions and separating business logic from database access layers."
       ],
       learnings: [
-        "Deepened practical understanding of Core Java, OOP design patterns, and JDBC transaction handling.",
+        "Deepened practical understanding of Java, modular backend design, and Spring Data JPA persistence.",
         "Learned to write optimized SQL queries for relational data management and schema modeling."
       ],
       isFeatured: true

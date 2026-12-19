@@ -35,7 +35,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   const defaultRepos: RealtimeRepo[] = [
     {
       name: "WorkSphere",
-      desc: "Enterprise workforce management and resource planning backend system built with Java, Spring Boot, MySQL, and modern web technologies.",
+      desc: "Enterprise workforce management and resource planning backend system built with Java, Spring Boot, and PostgreSQL (H2 for local demos).",
       lang: "Java",
       stars: 0,
       forks: 0,
@@ -87,7 +87,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 name: r.name,
                 desc: r.description || (
                   r.name.toLowerCase().includes('worksphere') || r.name.toLowerCase().includes('erp')
-                    ? 'Enterprise workforce management and resource planning backend system built with Java, Spring Boot, MySQL.'
+                    ? 'Enterprise workforce management and resource planning backend system built with Java, Spring Boot, and PostgreSQL (H2 for local demos).'
                     : r.name.toLowerCase().includes('printer')
                     ? 'AI-assisted computer vision 3D printer failure detection system.'
                     : 'Open source engineering project repository.'
